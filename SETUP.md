@@ -21,17 +21,25 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
-### 2. Common Installation Issues
+### 2. Environment Configuration
+1. Copy `.env.example` to `.env`
+2. Update `.env` with your configuration
+
+```bash
+cp .env.example .env
+```
+
+### 3. Common Installation Issues
 
 #### Issue: PyPDF2 Installation Error
 **Error**: `Microsoft Visual C++ 14.0 is required`
-**Solution**: 
+**Solution**:
 - Install Visual Studio Build Tools
 - Or use: `pip install --only-binary=all PyPDF2`
 
 #### Issue: psycopg2-binary Error
 **Error**: `Unable to find pg_config`
-**Solution**: 
+**Solution**:
 - Skip this package for development (use SQLite)
 - Or install PostgreSQL development headers
 
@@ -41,7 +49,7 @@ pip install -r requirements-dev.txt
 - Install Visual Studio Build Tools
 - Or use: `pip install --only-binary=all Pillow`
 
-### 3. Alternative Installation Methods
+### 4. Alternative Installation Methods
 
 #### Using Conda (Recommended for Windows)
 ```bash
@@ -57,21 +65,23 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements-minimal.txt
 ```
 
-### 4. Database Setup
+### 5. Database Setup
 
 #### For Development (SQLite - Default)
-No additional setup required. Django will use SQLite by default.
+No additional setup required.
 
 #### For Production (PostgreSQL)
 1. Install PostgreSQL
-2. Uncomment `psycopg2-binary` in requirements.txt
-3. Configure database settings in `settings.py`
+2. Configure database settings in `.env`
+3. Uncomment `psycopg2-binary` in requirements.txt
 
-### 5. Run the Server
-
+### 6. Run the Server
 ```bash
 # Navigate to the backend directory
 cd ai-jobchain-connect-backend
+
+# Load environment variables
+source .env  # On Windows: `set -a && . .env && set +a`
 
 # Run migrations
 python manage.py makemigrations
@@ -81,13 +91,18 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-### 6. Test the API
-
+### 7. Test the API
 The server will be available at: `http://localhost:8000`
 
 API endpoints:
 - Profile: `http://localhost:8000/api/users/profile/`
 - Resume Upload: `http://localhost:8000/api/users/upload-resume/`
+
+## Security Best Practices
+- Never commit `.env` to version control
+- Keep `DEBUG=False` in production
+- Rotate `SECRET_KEY` regularly
+- Use HTTPS in production
 
 ## Troubleshooting
 
